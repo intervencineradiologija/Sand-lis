@@ -1,4 +1,4 @@
-<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IR sandėlis</title><meta name="robots" content="noindex"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRIS</title><meta name="robots" content="noindex"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 
 <style>
 /* Layout: phone-first app shell. Header scrolls away, four views switched from a fixed bottom tab bar.
@@ -254,7 +254,7 @@ details .in{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
   body{padding-left:calc(var(--side) + 32px);padding-right:32px;padding-block:0 40px}
   .wrap{max-width:1320px}
   .tabs{top:0;bottom:0;right:auto;width:var(--side);display:flex!important;flex-direction:column;justify-content:flex-start;gap:4px;padding:20px 12px;border-top:0;border-right:1px solid var(--line);overflow-y:auto}
-  .tabs::before{content:"IR sandėlis";display:block;padding:4px 12px 18px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .tabs::before{content:"IRIS";display:block;padding:4px 12px 18px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
   .tabs button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:0 14px;font-size:14.5px}
   .tabs .badge{position:absolute;margin:0;top:1px;left:27px;min-width:18px;height:18px;line-height:18px;border-radius:9px;font-size:10.5px;padding:0 4px}
   .tabs button{white-space:nowrap}
@@ -273,9 +273,7 @@ details .in{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
   .sfilters{grid-template-columns:2fr 1fr 1fr;align-items:end}
   .sfilters .field:first-child{grid-column:auto}
   .loglist{display:block}
-  .plist,.oplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
-  .plist>.empty{grid-column:1/-1}
-  .plist>.prow.open{grid-column:1/-1}
+  .oplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
   .prow.open details{max-width:720px}
   .prow.open .egrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .prow.open .egrid .span2{grid-column:span 2}
@@ -285,11 +283,11 @@ details .in{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
   .stitems .urow{break-inside:avoid}
 }
 @media (min-width:1500px){
-  .plist{grid-template-columns:repeat(3,minmax(0,1fr))}
   .wrap{max-width:1480px}
 }
 label.btn{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
 .urow>.pill{align-self:center;flex:none}
+.sync{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 2px 0;font-size:12px;color:var(--mut,#6b7280)}.sync b{font-weight:600;color:var(--ink,inherit)}.sync .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#9ca3af}.sync .dot.g{background:#16a34a}.sync .dot.w{background:#d97706}
 
 .demobar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;padding:6px 12px;background:#FFF4D6;color:#5C4400;font-size:13px;text-align:center}
 .demobar button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:3px 10px;cursor:pointer}
@@ -299,7 +297,7 @@ label.btn{display:flex;align-items:center;justify-content:center;min-height:48px
 <div id="demoBar" class="demobar"></div>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><b>IR sandėlis</b><div class="usr" id="userBox"></div></div>
+    <div class="brand"><b>IRIS</b><div class="usr" id="userBox"></div></div>
     <div class="where" id="whereBox"></div>
   </header>
   <main id="view"></main>
@@ -398,11 +396,11 @@ function expInfo(e){
 const expPill=e=>{const i=expInfo(e);return '<span class="pill '+i.lvl+'">'+i.txt+'</span>';};
 
 /* ---------- storage ---------- */
-function seed(){return{v:2,catalog:[],units:[],log:[],nid:1,op:'',boxes:{},audits:[],rets:{},cfg:{},sage:[],morn:[],groups:DEFCATS.slice(),users:[]};}
+function seed(){return{v:2,catalog:[],units:[],log:[],nid:1,op:'',boxes:{},audits:[],rets:{},cfg:{},sage:[],morn:[],scat:[],contracts:[],refills:[],sync:{},groups:DEFCATS.slice(),users:[]};}
 function norm(s){
   try{const bk=new Set();(s.log||[]).forEach(l=>{if(l.type==='in'&&/dėž/i.test(l.note||''))bk.add(l.gtin+'|'+l.lot+'|'+l.exp);});
     if(bk.size)(s.units||[]).forEach(u=>{if(u.box===undefined&&u.status==='in'&&!u.sn&&bk.has(u.gtin+'|'+u.lot+'|'+u.exp))u.box=true;});}catch(e){}
-s.users=s.users||[];s.boxes=s.boxes||{};s.audits=s.audits||[];s.sage=s.sage||[];s.morn=s.morn||[];s.rets=s.rets||{};s.units.forEach(u=>{if(isTr(u.loc))u.loc=trDest(u.loc);});s.log.forEach(l=>{if(isTr(l.loc))l.loc=trDest(l.loc);if(l.to&&isTr(l.to))l.to=trDest(l.to);});s.cfg=s.cfg||{};if(!s.groups||!s.groups.length)s.groups=DEFCATS.slice();return s;}
+s.users=s.users||[];s.boxes=s.boxes||{};s.audits=s.audits||[];s.sage=s.sage||[];s.morn=s.morn||[];s.scat=s.scat||[];s.contracts=s.contracts||[];s.refills=s.refills||[];s.sync=s.sync||{};s.rets=s.rets||{};s.units.forEach(u=>{if(isTr(u.loc))u.loc=trDest(u.loc);});s.log.forEach(l=>{if(isTr(l.loc))l.loc=trDest(l.loc);if(l.to&&isTr(l.to))l.to=trDest(l.to);});s.cfg=s.cfg||{};if(!s.groups||!s.groups.length)s.groups=DEFCATS.slice();return s;}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2&&s.units)return norm(s);}catch(e){}return null;}
 let S=load()||seed();setLocs();
 /* atšaukti paskutinius veiksmus (iki 5): sandėlio duomenų momentinės kopijos prieš veiksmą */
@@ -585,6 +583,7 @@ const modesFor=()=>(ui.where===WH?['in','move','check']:['check']).filter(k=>can
 function renderWhere(){
   const u=cur(),ml=myLocs();
   $('#whereBox').innerHTML='<label for="where">Darbo vieta</label><select id="where"'+(ml.length<2?' disabled':'')+'>'+(ml.length?ml:[ui.where]).map(l=>'<option'+(ui.where===l?' selected':'')+'>'+l+'</option>').join('')+'</select>';
+  $('#whereBox').style.display=['sage','log','stat','ctl'].indexOf(ui.tab)>=0?'none':'';
   $('#userBox').innerHTML='<span>'+esc(u.name)+'</span><button data-act="logout">Atsijungti</button>';
 }
 
@@ -798,7 +797,8 @@ function vResult(){
   }
   if(!p){
     if(!can('catalog'))return h+'<div class="prodbox"><b>Nežinomas kodas</b><span class="sub">Šios prekės nėra kataloge. Prekes į katalogą gali pridėti tik administratorius ar kitas asmuo su katalogo teise.</span></div>';
-    h+='<div class="prodbox"><b>Nežinomas GTIN</b><span class="sub">Šio kodo dar nėra sistemoje.</span>'+
+    const sg=(S.scat||[]).find(x=>x.gtin===r.gtin)||null;
+    h+='<div class="prodbox"><b>Pirmas priėmimas</b><span class="sub">Šio kodo dar nėra sistemoje.</span>'+(sg?'<div class="note ok" style="margin-top:8px"><b>Rasta Sage kataloge</b><br>Pavadinimas, dydis ir kaina užpildyti iš Sage'+(sg.mfr?' · gamintojas '+esc(sg.mfr):'')+(sg.contract?' · sutartis '+esc(sg.contract):'')+'. Patikrinkite, tada nurodykite poziciją ir minimumus.</div>':'<div class="note warn" style="margin-top:8px">Sage kataloge šio kodo nėra. Priemonę galite įvesti visiškai naujai.</div>')+
     '<div class="chips" style="margin-top:10px"><button class="chip" data-act="newkind" data-v="new" aria-pressed="'+(ui.nk!=='box')+'">Nauja prekė</button><button class="chip" data-act="newkind" data-v="box" aria-pressed="'+(ui.nk==='box')+'">Dėžė (kodas esamai prekei)</button></div>';
     if(ui.nk==='box'&&!S.catalog.length)return h+'<div class="note warn">Katalogas tuščias. Pirmiausia pridėkite pačią prekę (nuskenuokite vieneto kodą ir pasirinkite „Nauja prekė“), o tada susiekite dėžės kodą su ja.</div></div>';
     if(ui.nk==='box'){
@@ -809,10 +809,10 @@ function vResult(){
     }
     const fld=(id,lab,inp,hint,cls)=>'<div class="field'+(cls?' '+cls:'')+'"'+(id==='np-pack'?' id="np-packw" hidden':id==='np-or'?' id="np-orw"':'')+'><label for="'+id+'">'+lab+'</label>'+inp+'<span class="hint">'+hint+'</span></div>';
     h+='<div class="fgrid" style="margin-top:10px">'+
-    fld('np-name','Pavadinimas','<input id="np-name" placeholder="pvz. Stentas Zilver" autocomplete="off">','Kaip prekė rodoma sąrašuose ir žurnale.','span2')+
-    fld('np-size','Dydis','<input id="np-size" placeholder="pvz. 7 × 60 mm" autocomplete="off">','Matmenys ar modelis, kad atskirtumėte variantus.')+
+    fld('np-name','Pavadinimas','<input id="np-name" placeholder="pvz. Stentas Zilver" autocomplete="off"'+(sg?' value="'+esc(sg.name)+'"':'')+'>','Kaip prekė rodoma sąrašuose ir žurnale.','span2')+
+    fld('np-size','Dydis','<input id="np-size" placeholder="pvz. 7 × 60 mm" autocomplete="off"'+(sg?' value="'+esc(sg.size)+'"':'')+'>','Matmenys ar modelis, kad atskirtumėte variantus.')+
     fld('np-cat','Grupė','<select id="np-cat">'+groups().map(c=>'<option>'+esc(c)+'</option>').join('')+'</select>','Prekių rūšis sąrašui (stentai, kateteriai…).')+
-    fld('np-cost','Savikaina, €','<input id="np-cost" inputmode="decimal" placeholder="0">','Vieno vieneto pirkimo kaina. Iš jos skaičiuojama atsargų vertė ir sąnaudos.')+
+    fld('np-cost','Savikaina, €','<input id="np-cost" inputmode="decimal" placeholder="0"'+(sg&&sg.cost?' value="'+esc(String(sg.cost))+'"':'')+'>','Vieno vieneto pirkimo kaina. Iš jos skaičiuojama atsargų vertė ir sąnaudos.')+
     fld('np-pm','Sunaudojimas / mėn.','<input id="np-pm" inputmode="decimal" placeholder="2">','Nebūtina. Tik statistikai ir sąnaudų prognozei.')+
     fld('np-min','Min. likutis','<input id="np-min" inputmode="numeric" placeholder="4">','Užsakymo riba: kai bendras likutis nukrenta iki šio skaičiaus, siūloma užsakyti. 0 = nesiūlyti.')+
     fld('np-max','Max. likutis','<input id="np-max" inputmode="numeric" placeholder="8">','Iki kiek papildyti užsakant. Siūlomas kiekis = MAX − dabartinis likutis.')+
@@ -1158,7 +1158,7 @@ function vCtl(){
   if(can('move'))h+='<h2>Operacinių papildymas</h2><div class="units">'+ORS.map(o=>{const n=S.catalog.reduce((s,p)=>s+orNeed(p,o),0);
     return '<div class="urow"><div><b>'+o+'</b><div class="sub">'+(n?'trūksta '+n+' vnt.':S.catalog.some(p=>orLevel(p,o)>0)?'minimalus kiekis yra':'minimumas nenustatytas')+''+''+'</div></div><div><button class="btn '+(n?'':'line')+'" data-act="refill" data-v="'+o+'" style="min-height:38px">Papildyti</button></div></div>';}).join('')+'</div>';
   P.refill=h;h='';
-  h+=(can('audit')?auditSection():'')+(can('use')||can('audit')?cSection():'');P.audit=h;const retH=can('wo')?retSection():'';h='';
+  h+=(can('use')||can('audit')?cSection():'');P.audit=h;const retH=can('wo')?retSection():'';h='';
   let ex=grp('Pasibaigę',g(-99999,-1),'crit')+grp('Pasibaigs per 30 d.',g(0,30),'crit')+grp('Per 31–60 d.',g(31,60),'warn')+grp('Per 61–90 d.',g(61,90),'warn');
   h+=ex||'<h2>Galiojimo perspėjimai</h2><div class="empty">Artimiausių 90 dienų perspėjimų nėra.</div>';
   P.exp=h;h='';
@@ -1197,7 +1197,7 @@ function grpName(inp,skip){
   return nm;
 }
 /* ---------- audit, returns, settings ---------- */
-function lastAudit(loc){let m=null;S.audits.forEach(a=>{if(a.loc===loc&&(!m||a.ts>m.ts))m=a;});return m;}
+function lastAudit(loc){let m=null;S.audits.forEach(a=>{if(a.loc===loc&&!a.pos&&(!m||a.ts>m.ts))m=a;});return m;}
 function auditDue(loc){const d=new Date().getDay();if(d===0||d===6)return false;if(!stockOf(null,loc).length)return false;const l=lastAudit(loc);return !l||l.ts<T0.getTime();}
 function auditSection(){
   let h='<h2>Auditas</h2><div class="units">'+myLocs().map(l=>{
@@ -1247,19 +1247,20 @@ function cfgSection(){
     '<p class="foot" style="margin-top:8px">Pavadinimo keitimas atnaujina ir visą istoriją. Operacinę galima pašalinti tik tada, kai joje nėra atsargų; istoriniai įrašai lieka. Naujos operacinės automatiškai priskiriamos administratoriams, kitiems vartotojams ją priskirkite skiltyje „Paskyros“.</p>'+
     '<p class="foot" style="margin-top:8px">MIN ir MAX nustatomi kiekvienai prekei jos kortelėje (vienetais). Čia nurodytos dienos naudojamos tik siūlomoms riboms apskaičiuoti pagal faktinį sunaudojimą.</p>';
 }
-function auditExp(a){return S.units.filter(u=>u.status==='in'&&u.loc===a.loc);}
+function auditExp(a){return S.units.filter(u=>u.status==='in'&&u.loc===a.loc&&inPos(a,u));}
 function vAudit(){
   const a=ui.audit,tot=qsum(auditExp(a)),fnd=Object.keys(a.found).reduce((n,k)=>n+a.found[k],0);
-  let h='<div class="note info" style="margin-top:14px"><b>Auditas · '+esc(a.loc)+'</b><br>Skenuokite viską, kas fiziškai yra vietoje. Rasta <b>'+fnd+'</b> iš <b>'+tot+'</b> vnt. pagal sistemą'+(a.extra.length?' · neatitinka sistemos: <b>'+a.extra.length+'</b>':'')+'.</div>';
+  let h='<div class="note info" style="margin-top:14px"><b>Auditas · '+esc(a.loc)+(a.pos?' · '+esc(a.pos==='-'?'be pozicijos':a.pos):'')+'</b><br>Skenuokite viską, kas fiziškai yra vietoje. Rasta <b>'+fnd+'</b> iš <b>'+tot+'</b> vnt. pagal sistemą'+(a.extra.length?' · neatitinka sistemos: <b>'+a.extra.length+'</b>':'')+'.</div>';
   if(!a.indep)h+='<div class="note warn">Auditorius „'+esc(a.by)+'“ per 7 d. dalyvavo priėmime ar perkėlimuose. Nepriklausomam auditui geriau pasirinkti kitą asmenį.</div>';
   h+='<div class="grid2" style="margin-top:10px">'+qtyField('au-qty','Kiekis vienam skenavimui (B prekėms)',1)+'</div>'+scanBox();
   if(a.last)h+='<div class="note '+a.last.k+'">'+esc(a.last.t)+'</div>';
+  h+=auditList(a);
   return h+'<div class="actions"><button class="btn full" data-act="auditend">Baigti ir palyginti su sistema</button><button class="btn line" data-act="auditcancel">Atšaukti auditą</button></div>';
 }
-function auditStart(loc){
+function auditStart(loc,pos){
   const by=getOp();if(by==='—'){toast('Įveskite auditoriaus vardą','crit');return;}
   const indep=!S.log.some(l=>(l.type==='in'||l.type==='move')&&l.by===by&&l.ts>=Date.now()-7*D);
-  ui.audit={loc:loc,by:by,found:{},extra:[],indep:indep,last:null};ui.scan=null;ui.arep=null;ui.tab='scan';render();window.scrollTo(0,0);
+  ui.audit={loc:loc,pos:pos||'',by:by,found:{},extra:[],indep:indep,last:null};ui.scan=null;ui.arep=null;ui.tab='scan';render();window.scrollTo(0,0);
 }
 function auditScan(r){
   const a=ui.audit;
@@ -1271,11 +1272,11 @@ function auditScan(r){
   const snKnown=!!(r.sn&&S.units.some(u=>u.gtin===r.gtin&&u.sn===r.sn));
   const match=u=>u.gtin===r.gtin&&(r.sn?(snKnown||!r.lot?u.sn===r.sn:(u.sn===r.sn||(!u.sn&&u.box&&u.lot===r.lot))):u.lot===r.lot);
   let left=q;
-  S.units.filter(u=>u.status==='in'&&u.loc===a.loc&&match(u)).sort(byExp).forEach(u=>{const room=u.qty-(a.found[u.id]||0),t=Math.min(room,left);if(t>0){a.found[u.id]=(a.found[u.id]||0)+t;left-=t;}});
+  S.units.filter(u=>u.status==='in'&&u.loc===a.loc&&inPos(a,u)&&match(u)).sort(byExp).forEach(u=>{const room=u.qty-(a.found[u.id]||0),t=Math.min(room,left);if(t>0){a.found[u.id]=(a.found[u.id]||0)+t;left-=t;}});
   const id=(r.sn?'SN '+r.sn:'LOT '+r.lot);
   if(left>0){
     const el=S.units.find(u=>match(u)&&!(u.status==='in'&&u.loc===a.loc));
-    const where=el?(el.status==='in'?el.loc:el.status==='used'?'jau panaudotas':'jau nurašytas'):'sistemoje nerasta';
+    const where=el?(el.status==='in'?(el.loc===a.loc?el.loc+' (kita pozicija)':el.loc):el.status==='used'?'jau panaudotas':'jau nurašytas'):'sistemoje nerasta';
     a.extra.push({gtin:r.gtin,lot:r.lot||'',sn:r.sn||'',qty:left,where:where});
     a.last={k:'crit',t:'Neatitikimas: '+p.name+' · '+id+(left>1?' × '+left:'')+'. Sistemoje: '+where+'.'};
   }else a.last={k:'ok',t:'Rasta: '+p.name+' · '+id+(q>1?' × '+q:'')};
@@ -1283,7 +1284,7 @@ function auditScan(r){
 function auditEnd(){
   const a=ui.audit,exp=auditExp(a),miss=[];
   exp.forEach(u=>{const m=u.qty-(a.found[u.id]||0);if(m>0)miss.push({uid:u.id,gtin:u.gtin,lot:u.lot,sn:u.sn,exp:u.exp,qty:m});});
-  const rec={id:S.nid++,ts:Date.now(),loc:a.loc,by:a.by,expected:qsum(exp),found:Object.keys(a.found).reduce((n,k)=>n+a.found[k],0),missing:miss,extra:a.extra,indep:a.indep,done:false};
+  const rec={id:S.nid++,ts:Date.now(),loc:a.loc,pos:a.pos||'',by:a.by,expected:qsum(exp),found:Object.keys(a.found).reduce((n,k)=>n+a.found[k],0),missing:miss,extra:a.extra,indep:a.indep,done:false};
   S.audits.push(rec);save();ui.audit=null;ui.arep=rec.id;render();window.scrollTo(0,0);
 }
 function auditWo(id){
@@ -1296,7 +1297,7 @@ function auditWo(id){
 function vAuditRep(){
   const rec=S.audits.find(x=>x.id===ui.arep);if(!rec){ui.arep=null;return vScan();}
   const diff=rec.missing.length||rec.extra.length;
-  let h='<h2 style="margin-top:14px">Audito ataskaita · '+esc(rec.loc)+'</h2><div class="note '+(diff?'warn':'ok')+'" style="margin-top:0"><b>'+(diff?'Rasta neatitikimų':'Viskas sutampa')+'</b><br>'+fmtTs(rec.ts)+' · '+esc(rec.by)+'<br>Pagal sistemą: '+rec.expected+' vnt. · rasta: '+rec.found+' vnt.</div>';
+  let h='<h2 style="margin-top:14px">Audito ataskaita · '+esc(rec.loc)+(rec.pos?' · '+esc(rec.pos==='-'?'be pozicijos':rec.pos):'')+'</h2><div class="note '+(diff?'warn':'ok')+'" style="margin-top:0"><b>'+(diff?'Rasta neatitikimų':'Viskas sutampa')+'</b><br>'+fmtTs(rec.ts)+' · '+esc(rec.by)+'<br>Pagal sistemą: '+rec.expected+' vnt. · rasta: '+rec.found+' vnt.</div>';
   if(!rec.indep)h+='<div class="note warn">Auditorius per 7 d. iki audito dalyvavo priėmime ar perkėlimuose, todėl auditas nelaikomas nepriklausomu.</div>';
   const nm=g=>{const p=prod(g);return p?p.name:g;};
   if(rec.missing.length)h+='<h2>Trūksta</h2><div class="units">'+rec.missing.map(m=>'<div class="urow"><div><b>'+esc(nm(m.gtin))+'</b><div class="sub mono">'+esc(m.sn?'SN '+m.sn:'LOT '+m.lot)+'</div></div><span class="pill crit">'+m.qty+' vnt.</span></div>').join('')+'</div>';
@@ -1641,7 +1642,7 @@ function sageImport(rows){
     }
     S.sage.push(rec);if(rec.state==='ok')sum.ok++;else sum.issue++;
   });
-  save();ui.simp=sum;ui.ss='imp';render();toast('Įkelta Sage įrašų: '+(sum.n-sum.dup)+(sum.dup?' (dublikatų praleista: '+sum.dup+')':''));
+  syncSet('use');save();ui.simp=sum;ui.ss='imp';render();toast('Įkelta Sage įrašų: '+(sum.n-sum.dup)+(sum.dup?' (dublikatų praleista: '+sum.dup+')':''));
 }
 function sageSample(){
   const date=yday(),pick=(loc,n)=>S.units.filter(u=>u.status==='in'&&u.loc===loc&&u.sn&&abcOf(prod(u.gtin)||{})==='A').slice(0,n);
@@ -1674,18 +1675,162 @@ function morStartView(){
   let h='<div class="note info" style="margin-top:14px"><b>Rytinis auditas</b><br>Ryte nuskenuokite vakar panaudotų priemonių pakuotes iš operacinės dėžės. Sistema palygina jas su tuo, ką Sage įrašė panaudota.</div>';
   h+='<div class="grid2" style="margin-top:10px"><div class="field"><label for="mor-loc">Operacinė</label><select id="mor-loc">'+ORS.map(o=>'<option'+(o===loc?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div><div class="field"><label for="mor-date">Tikrinamos dienos data</label><input id="mor-date" type="date" value="'+esc(date)+'"></div></div>';
   h+=n?'<div class="note ok">Sage įrašų šiai dienai: <b>'+n+'</b>. Dėžėje turi būti tiek pakuočių.</div>':'<div class="note warn">Šiai operacinei ir dienai Sage įrašų nėra. Pirmiausia įkelkite Sage failą (skiltis „Sage duomenys“).</div>';
-  h+='<div class="actions"><button class="btn full" data-act="morstart"'+(n?'':' disabled')+'>Pradėti auditą</button></div>';
-  h+='<div class="actions"><button class="btn line" data-act="auditstart" data-v="'+esc(loc)+'">Greita lentynų patikra · '+esc(loc)+'</button></div><p class="foot" style="margin-top:6px">Lentynų patikroje skenuojate tai, kas stovi operacinėje, ir lyginate su sistemos likučiu.</p>';
+  h+='<div class="actions"><button class="btn full" data-act="morstart"'+(n?'':' disabled')+'>Pradėti ryto auditą</button></div>';
+  h+='<p class="foot" style="margin-top:6px">Operacinės lentynų patikrai naudokite skirtuką „Inventorizacija“.</p>';
   const H=S.morn.slice().sort((a,b)=>b.ts-a.ts).slice(0,5);
   if(H.length)h+='<h2>Paskutiniai auditai</h2><div class="units">'+H.map(m=>{const bad=m.missing.length+m.extra.length;return '<button class="urow" data-act="morrep" data-v="'+m.id+'" style="width:100%;text-align:left;cursor:pointer"><div><b>'+esc(m.loc)+' · '+esc(m.date)+'</b><div class="sub">'+fmtTs(m.ts)+' · '+esc(m.by)+' · rasta '+m.found+' iš '+m.expected+'</div></div><span class="pill '+(bad?'warn':'ok')+'">'+(bad?bad+' neatitik.':'sutampa')+'</span></button>';}).join('')+'</div>';
   return h;
 }
-function vSage(){
+function vSageOld(){
   if(ui.mor)return vMor();
   if(ui.mrep)return vMorRep();
   const T=[['imp','Sage duomenys'],['am','Rytinis auditas']];if(!ui.ss)ui.ss='imp';
   return '<div class="chips" style="margin-top:14px" role="tablist">'+T.map(t=>'<button class="chip" role="tab" data-act="sss" data-v="'+t[0]+'" aria-pressed="'+(ui.ss===t[0])+'">'+t[1]+'</button>').join('')+'</div>'+(ui.ss==='am'?morStartView():sageData());
 }
+
+/* ---------- IRIS: Sage katalogas, papildymas, sutartys, inventorizacija ---------- */
+const HOUR=36e5;
+function syncSet(k){S.sync=S.sync||{};S.sync[k]=Date.now();}
+function syncBanner(){
+  const s=S.sync||{},L=[['cat','Katalogas'],['use','Sunaudojimas'],['con','Sutartys']],hm=t=>{const d=new Date(t),n=new Date(),same=d.toDateString()===n.toDateString();return (same?'':pad(d.getMonth()+1)+'-'+pad(d.getDate())+' ')+pad(d.getHours())+':'+pad(d.getMinutes());};
+  return '<div class="sync" title="Gyvoje sistemoje serveris maždaug kas valandą pats klausia Sage. Šioje versijoje duomenys įkeliami failu.">'+L.map(x=>{const t=s[x[0]],old=t&&Date.now()-t>2*HOUR;return '<span class="sy"><i class="dot '+(!t?'':old?'w':'g')+'"></i>'+x[1]+' <b>'+(t?hm(t):'—')+'</b></span>';}).join('')+'</div>';
+}
+function csvRows(t){return String(t||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(line=>{const sep=line.indexOf(';')>=0?';':line.indexOf('\t')>=0?'\t':',';return line.split(sep).map(x=>x.trim());});}
+const nmOf=g=>{const p=prod(g);return p?p.name+(p.size?' '+p.size:''):g;};
+const fnum=x=>parseFloat(String(x||'').replace(',','.'))||0;
+
+/* 1 žingsnis: katalogas iš Sage */
+function catImport(t){
+  const rows=csvRows(t).filter(c=>/^\d{8,14}$/.test((c[2]||'').replace(/\s/g,'')));
+  if(!rows.length){toast('Faile nerasta tinkamų eilučių','crit');return;}
+  let nw=0,up=0;
+  rows.forEach(c=>{const g=c[2].replace(/\s/g,'').padStart(14,'0'),o={gtin:g,name:c[0]||'',size:c[1]||'',mfr:c[3]||'',cost:fnum(c[4]),contract:c[5]||'',type:c[6]||''};
+    const i=S.scat.findIndex(x=>x.gtin===g);if(i<0){S.scat.push(o);nw++;}else{Object.assign(S.scat[i],o);up++;}});
+  syncSet('cat');save();ui.ss='cat';render();toast('Katalogas: naujų '+nw+', atnaujintų '+up);
+}
+function catSample(){
+  const base=S.catalog.slice(0,3).map(p=>p.name+';'+p.size+';'+p.gtin+';Gamintojas A;'+(p.cost||0)+';VPP-2026-1'+(p.gtin.slice(-2)));
+  const extra=[['Stentas dengtas','8×40 mm','0599200020101','Gamintojas B','690','VPP-2026-201'],['Balionas vaistais dengtas','5×60 mm','0599200020102','Gamintojas C','540','VPP-2026-202']].map(x=>{const g=x[2].slice(0,13);return [x[0],x[1],cd(g),x[3],x[4],x[5]].join(';');});
+  catImport(base.concat(extra).join('\n'));
+}
+function catType(x){
+  if(x.type)return x.type;const c=S.catalog.find(p=>p.gtin===x.gtin);if(c&&c.cat)return c.cat;
+  const n=(x.name||'').toLowerCase(),G=groups();
+  const m=[['stent',/stent|aort/],['balion',/balion/],['kateter',/kateter|įvedikl|viel|vielos|aspirac/],['embol',/embol|spiral/]];
+  for(const k of m){if(k[1].test(n)){const g=G.find(z=>z.toLowerCase().indexOf(k[0])===0||z.toLowerCase().indexOf(k[0].slice(0,5))>=0);if(g)return g;}}
+  return 'Kita';
+}
+function vSageCat(){
+  const all=S.scat,isIn=x=>S.catalog.some(c=>c.gtin===x.gtin);
+  const types=[...new Set(all.map(catType))].sort((a,b)=>a.localeCompare(b,'lt')),mfrs=[...new Set(all.map(x=>x.mfr).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'lt'));
+  const q=(ui.cq||'').trim().toLowerCase(),ct=types.indexOf(ui.ct)>=0?ui.ct:'',cm=mfrs.indexOf(ui.cm)>=0?ui.cm:'',cs=ui.cs||'name';
+  const sc=all.filter(x=>(!ct||catType(x)===ct)&&(!cm||x.mfr===cm)&&(!q||(x.name+' '+x.size+' '+x.mfr+' '+x.gtin+' '+x.contract).toLowerCase().indexOf(q)>=0));
+  const key={name:x=>x.name+' '+x.size,mfr:x=>(x.mfr||'￿')+' '+x.name,type:x=>catType(x)+' '+x.name,cost:x=>String(Math.round(x.cost*100)).padStart(9,'0')+x.name}[cs]||(x=>x.name);
+  sc.sort((a,b)=>key(a).localeCompare(key(b),'lt',{numeric:true}));
+  const nw=sc.filter(x=>!isIn(x)),old=sc.filter(isIn);
+  let h='<div class="note info" style="margin-top:14px"><b>Sage priemonių katalogas</b><br>Sage pateikia pavadinimą, dydį, pilną brūkšninį kodą, gamintoją, kainą ir sutartį. Į sandėlį priemonė patenka tik ją nuskenavus; pirmą kartą priimant laukai užpildomi iš čia, o poziciją, minimumus ir papildomą informaciją nurodote jūs.</div>';
+  h+='<div class="actions"><label class="btn" for="cat-file" style="cursor:pointer">Įkelti katalogo failą</label><input class="sr" id="cat-file" type="file" accept=".csv,.txt,text/csv,text/plain"><button class="btn line" data-act="catsample">Įkelti pavyzdinį katalogą</button></div>';
+  h+='<p class="foot" style="margin-top:6px">Failo stulpeliai: Pavadinimas; Dydis; Brūkšninis kodas (pilnas); Gamintojas; Kaina; Sutarties nr.; Tipas (nebūtina).</p>';
+  if(all.length){
+    const op=(a,sel,t)=>'<option value="'+esc(a)+'"'+(a===sel?' selected':'')+'>'+esc(t)+'</option>';
+    h+='<div class="grid2" style="margin-top:10px"><div class="field"><label for="cat-q">Paieška</label><input id="cat-q" value="'+esc(ui.cq||'')+'" placeholder="pavadinimas, gamintojas, kodas"></div><div class="field"><label for="cat-s">Rūšiuoti pagal</label><select id="cat-s">'+op('name',cs,'Pavadinimą')+op('type',cs,'Tipą')+op('mfr',cs,'Gamintoją')+op('cost',cs,'Kainą')+'</select></div>'+
+      '<div class="field"><label for="cat-t">Tipas</label><select id="cat-t">'+op('',ct,'Visi tipai')+types.map(t=>op(t,ct,t)).join('')+'</select></div><div class="field"><label for="cat-m">Gamintojas</label><select id="cat-m">'+op('',cm,'Visi gamintojai')+mfrs.map(t=>op(t,cm,t)).join('')+'</select></div></div>';
+    if(q||ct||cm)h+='<p class="foot" style="margin-top:6px">Rodoma '+sc.length+' iš '+all.length+'.</p>';
+  }
+  const row=(x,t)=>'<div class="urow"><div><b>'+esc(x.name)+'</b> <span class="sub">'+esc(x.size)+'</span><div class="sub">'+esc(catType(x))+(x.mfr?' · '+esc(x.mfr):'')+(x.contract?' · '+esc(x.contract):'')+(x.cost?' · '+x.cost+' €':'')+'</div><div class="sub mono">'+esc(x.gtin)+'</div></div><span class="pill '+t[0]+'">'+t[1]+'</span></div>';
+  h+='<h2>Laukia pirmo priėmimo ('+nw.length+')</h2>'+(nw.length?'<div class="units">'+nw.slice(0,60).map(x=>row(x,['warn','Nuskenuokite'])).join('')+'</div>'+(nw.length>60?'<p class="foot">Ir dar '+(nw.length-60)+'. Siaurinkite paiešką.</p>':''):'<div class="empty">'+(all.length?'Nėra pagal pasirinktus filtrus.':'Katalogas dar neįkeltas.')+'</div>');
+  if(old.length)h+='<h2>Jau kataloge ('+old.length+')</h2><div class="units">'+old.slice(0,60).map(x=>row(x,['ok','Kataloge'])).join('')+'</div>'+(old.length>60?'<p class="foot">Ir dar '+(old.length-60)+'.</p>':'');
+  return h;
+}
+
+/* 5 žingsnis: papildymas iki minimumo */
+function replRows(loc){
+  const y=yday();
+  return S.catalog.map(p=>({p:p,need:orNeed(p,loc),lvl:orLevel(p,loc),have:qsum(usable(stockOf(p.gtin,loc))),wh:qsum(usable(stockOf(p.gtin,WH))),used:S.sage.filter(x=>x.loc===loc&&x.date===y&&x.gtin===p.gtin).length,pos:posOf(p,WH)}))
+    .filter(r=>r.need>0).sort((a,b)=>(a.pos||'￿').localeCompare(b.pos||'￿','lt',{numeric:true})||a.p.name.localeCompare(b.p.name,'lt'));
+}
+function repDone(loc){
+  const R=replRows(loc);if(R.some(r=>r.wh>=r.need)){toast('Dar yra neišduotų pozicijų','crit');return;}S.refills.push({id:S.nid++,ts:Date.now(),loc:loc,by:getOp(),n:R.length,q:R.reduce((a,r)=>a+r.need,0)});save();toast('Papildymas pažymėtas atliktu');render();
+}
+function vSageRep(){
+  const loc=ORS.indexOf(ui.repLoc)>=0?ui.repLoc:ORS[0];ui.repLoc=loc;
+  const R=replRows(loc),tot=R.reduce((a,r)=>a+r.need,0),last=S.refills.filter(x=>x.loc===loc).sort((a,b)=>b.ts-a.ts)[0];
+  let h='<div class="note info" style="margin-top:14px"><b>Ryto papildymas iki minimumo</b><br>Sage sunaudojimas jau atimtas iš operacinės likučio, todėl sąrašas rodo, kiek reikia atnešti, kad operacinėje vėl būtų minimumas. Sąrašas surikiuotas pagal sandėlio pozicijas. Išduodami sandėlyje nuskenuokite; priemonės operacinėje atsiras pačios. Po papildymo vizualiai patikrinkite kiekius operacinėje.</div>';
+  h+='<div class="chips" style="margin-top:10px">'+ORS.map(o=>'<button class="chip" data-act="repl" data-v="'+esc(o)+'" aria-pressed="'+(o===loc)+'">'+esc(o)+'</button>').join('')+'</div>';
+  h+='<div class="note '+(R.length?'warn':'ok')+'"><b>'+esc(loc)+'</b>: '+(R.length?'papildyti pozicijų '+R.length+', iš viso '+tot+' vnt.':'viskas pasiekia minimumą')+(last?'<br>Paskutinis papildymas: '+fmtTs(last.ts)+' · '+esc(last.by):'')+'</div>';
+  if(R.length)h+='<div class="units">'+R.map(r=>{const p=r.p,short=r.wh<r.need;return '<div class="urow"><div><b>'+esc(p.name)+'</b> <span class="sub">'+esc(p.size)+'</span><div class="sub">Sandėlio pozicija: '+esc(r.pos||'nenurodyta')+(posOf(p,loc)?' · operacinėje: '+esc(posOf(p,loc)):'')+'</div><div class="sub">Vakar sunaudota: '+r.used+' · operacinėje dabar '+r.have+' iš minimumo '+r.lvl+' · sandėlyje '+r.wh+'</div></div><div style="text-align:right"><span class="pill crit">'+(short?'Trūksta sandėlyje':'Dar neišduota: '+r.need)+'</span>'+(short?'':'<br><button class="chip" data-act="refill" data-v="'+esc(loc)+'" style="margin-top:6px">Skenuoti išdavimą</button>')+'</div></div>';}).join('')+'</div>';
+  const open=R.filter(r=>r.wh>=r.need).length,short=R.length-open;
+  if(R.length&&open)h+='<div class="actions"><button class="btn full" data-act="refill" data-v="'+esc(loc)+'">Skenuoti išdavimą · '+esc(loc)+'</button></div><div class="note warn">Dar neišduota pozicijų: <b>'+open+'</b>. Mygtukas „Papildymas atliktas“ atsiras, kai jos bus nuskenuotos.</div>';
+  else if(R.length)h+='<div class="note warn">Likusių pozicijų sandėlyje nepakanka ('+short+'). Papildymą galite užbaigti su trūkumu.</div>';
+  if(!open)h+='<div class="actions"><button class="btn full" data-act="repdone" data-v="'+esc(loc)+'">'+(short?'Papildymas atliktas su trūkumu':'Papildymas atliktas')+'</button></div>';
+  return h;
+}
+
+/* 6 žingsnis: sutartys */
+function conImport(t){
+  const rows=csvRows(t).filter(c=>/^\d{4}-\d{2}-\d{2}$/.test(c[3]||'')&&/^\d{4}-\d{2}-\d{2}$/.test(c[4]||''));
+  if(!rows.length){toast('Faile nerasta tinkamų eilučių','crit');return;}
+  let nw=0,up=0;
+  rows.forEach(c=>{const no=c[0],g=(c[2]||'').split(/[|\s]+/).filter(Boolean).map(x=>x.padStart(14,'0'));
+    const o={no:no,name:c[1]||'',gtins:g,start:c[3],end:c[4],qty:Math.round(fnum(c[5])),lead:c[7]!==undefined&&c[7]!==''?fnum(c[7]):6};
+    const i=S.contracts.findIndex(x=>x.no===no);
+    if(i<0){o.id=S.nid++;o.used0=Math.round(fnum(c[6]));o.from=ymd(new Date());S.contracts.push(o);nw++;}
+    else{const e=S.contracts[i];Object.assign(e,o);if(c[6]!==undefined&&c[6]!==''){e.used0=Math.round(fnum(c[6]));e.from=ymd(new Date());}up++;}});
+  syncSet('con');save();ui.ss='con';render();toast('Sutartys: naujų '+nw+', atnaujintų '+up);
+}
+function conSample(){
+  const C=S.catalog,dd=n=>ymd(new Date(Date.now()+n*D)),g=(...i)=>i.map(k=>C[k]?C[k].gtin:'').filter(Boolean).join('|');
+  const L=[['VPP-2026-101','Stentai',g(0),dd(-330),dd(70),40,28,6],['VPP-2026-102','Balionai',g(1),dd(-100),dd(300),120,40,4],['VPP-2026-103','Embolizacijos spiralės',g(2),dd(-300),dd(25),30,29,6]];
+  conImport(L.map(x=>x.join(';')).join('\n'));
+}
+function addMonths(d,m){const x=new Date(d.getTime());x.setMonth(x.getMonth()+m);return x;}
+function conCalc(c){
+  const now=Date.now(),rows=S.sage.filter(x=>c.gtins.indexOf(x.gtin)>=0&&x.date>=c.from),used=(c.used0||0)+rows.length,left=Math.max(0,c.qty-used);
+  const td=Math.max(1,Math.round((now-new Date(c.from+'T00:00:00').getTime())/D)),sd=Math.max(1,Math.round((now-new Date(c.start+'T00:00:00').getTime())/D));
+  const rate=td>=14?rows.length/td:used/sd,exh=rate>0?new Date(now+left/rate*D):null,end=new Date(c.end+'T00:00:00'),eff=exh&&exh<end?exh:end,startBy=addMonths(eff,-(c.lead||0));
+  return{used:used,left:left,rate:rate,exh:exh,end:end,eff:eff,startBy:startBy,days:Math.round((startBy.getTime()-now)/D),endsFirst:!(exh&&exh<end)};
+}
+function vSageCon(){
+  let h='<div class="note info" style="margin-top:14px"><b>Pirkimo sutartys</b><br>Sutartys ir datos ateina iš Sage. Kiek vienetų jau sunaudota, IRIS skaičiuoja iš Sage sunaudojimo įrašų nuo sutarties įkėlimo dienos. Pirkimo pradžia = ankstesnė iš dviejų datų (sutarties pabaiga arba numatomas kiekio išnaudojimas) minus pirkimo trukmė.</div>';
+  h+='<div class="actions"><label class="btn" for="con-file" style="cursor:pointer">Įkelti sutarčių failą</label><input class="sr" id="con-file" type="file" accept=".csv,.txt,text/csv,text/plain"><button class="btn line" data-act="consample">Įkelti pavyzdines sutartis</button></div>';
+  h+='<p class="foot" style="margin-top:6px">Stulpeliai: Sutarties nr.; Pavadinimas; Brūkšniniai kodai (atskirti |); Pradžia; Pabaiga (YYYY-MM-DD); Kiekis; Jau sunaudota (nebūtina); Pirkimo trukmė mėnesiais (nebūtina, numatyta 6).</p>';
+  if(!S.contracts.length)return h+'<div class="empty">Sutarčių dar nėra.</div>';
+  const L=S.contracts.map(c=>({c:c,k:conCalc(c)})).sort((a,b)=>a.k.startBy-b.k.startBy);
+  const f=d=>ymd(d);
+  h+='<div class="units">'+L.map(x=>{const c=x.c,k=x.k,pct=c.qty?Math.round(k.used/c.qty*100):0,t=k.days<=0?['crit','Pradėti pirkimą dabar']:k.days<=60?['warn','Pradėti iki '+f(k.startBy)]:['ok','Laiko yra'];
+    return '<div class="urow"><div><b>'+esc(c.no)+' · '+esc(c.name)+'</b><div class="sub">Sunaudota '+k.used+' iš '+c.qty+' ('+pct+' %) · liko '+k.left+(k.rate?' · ~'+(Math.round(k.rate*300)/10)+' vnt./mėn.':'')+'</div><div class="sub">Sutartis baigiasi '+f(k.end)+(k.exh?' · kiekis baigsis ~'+f(k.exh):'')+' · pirkimo trukmė '+(c.lead||0)+' mėn.</div><div class="sub">'+esc(c.gtins.map(nmOf).join(', '))+'</div></div><div style="text-align:right"><span class="pill '+t[0]+'">'+t[1]+'</span><br><button class="chip" data-act="condel" data-v="'+c.id+'" style="margin-top:6px">Pašalinti</button></div></div>';}).join('')+'</div>';
+  return h;
+}
+
+/* 7 žingsnis: inventorizacija pagal poziciją */
+function inPos(a,u){if(!a.pos)return true;const p=prod(u.gtin),k=(p&&posOf(p,a.loc))||'-';return k===a.pos;}
+function posList(loc){const s={};S.units.filter(u=>u.status==='in'&&u.loc===loc).forEach(u=>{const p=prod(u.gtin),k=(p&&posOf(p,loc))||'-';s[k]=(s[k]||0)+u.qty;});return Object.keys(s).sort((a,b)=>a.localeCompare(b,'lt',{numeric:true})).map(k=>[k,s[k]]);}
+function auditList(a){
+  const pn=u=>{const p=prod(u.gtin);return p?posOf(p,a.loc):'';},nn=u=>{const p=prod(u.gtin);return p?p.name:u.gtin;};
+  const exp=auditExp(a).slice().sort((x,y)=>pn(x).localeCompare(pn(y),'lt',{numeric:true})||nn(x).localeCompare(nn(y),'lt'));
+  if(!exp.length)return '';
+  const done=exp.filter(u=>(a.found[u.id]||0)>=u.qty).length;
+  return '<h2>Tikrinamas sąrašas · '+done+' iš '+exp.length+'</h2><div class="units">'+exp.map(u=>{const p=prod(u.gtin)||{name:u.gtin,size:''},f=a.found[u.id]||0,ok=f>=u.qty;return '<div class="urow"><div><b>'+esc(p.name)+'</b> <span class="sub">'+esc(p.size)+'</span><div class="sub mono">'+esc(idOf(u))+(pn(u)?' · '+esc(pn(u)):'')+'</div></div><span class="pill '+(ok?'ok':f?'warn':'neutral')+'">'+(ok?'Rasta':f+' iš '+u.qty)+'</span></div>';}).join('')+'</div>';
+}
+function vSageInv(){
+  const locs=[WH].concat(ORS),loc=locs.indexOf(ui.invLoc)>=0?ui.invLoc:WH;ui.invLoc=loc;
+  const P=posList(loc),pos=P.some(x=>x[0]===ui.invPos)?ui.invPos:'';ui.invPos=pos;
+  let h='<div class="note info" style="margin-top:14px"><b>Inventorizacija</b><br>Pasirinkite visą vietą arba vieną poziciją. Skenuodami matote sąrašą, kuris pažaliuoja radus priemonę; pabaigoje parodomi trūkstami ir perteklinai rasti vienetai.</div>';
+  h+='<div class="grid2" style="margin-top:10px"><div class="field"><label for="inv-loc">Vieta</label><select id="inv-loc">'+locs.map(l=>'<option'+(l===loc?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div><div class="field"><label for="inv-pos">Pozicija</label><select id="inv-pos"><option value="">Visa vieta</option>'+P.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===pos?' selected':'')+'>'+esc(x[0]==='-'?'Be pozicijos':x[0])+' · '+x[1]+' vnt.</option>').join('')+'</select></div></div>';
+  h+='<div class="actions"><button class="btn full" data-act="invstart">Pradėti inventorizaciją</button></div>';
+  const H=S.audits.filter(a=>a.pos).sort((a,b)=>b.ts-a.ts).slice(0,6);
+  if(H.length)h+='<h2>Paskutinės pozicijų inventorizacijos</h2><div class="units">'+H.map(a=>{const bad=a.missing.length+a.extra.length;return '<button class="urow" data-act="auditrep" data-v="'+a.id+'" style="width:100%;text-align:left;cursor:pointer"><div><b>'+esc(a.loc)+' · '+esc(a.pos==='-'?'be pozicijos':a.pos)+'</b><div class="sub">'+fmtTs(a.ts)+' · '+esc(a.by)+' · rasta '+a.found+' iš '+a.expected+'</div></div><span class="pill '+(bad?'warn':'ok')+'">'+(bad?bad+' neatitik.':'sutampa')+'</span></button>';}).join('')+'</div>';
+  return h;
+}
+
+function vSage(){
+  if(ui.mor)return vMor();
+  if(ui.mrep)return vMorRep();
+  const T=[['cat','Katalogas'],['imp','Sunaudojimas'],['rep','Papildymas'],['am','Rytinis auditas'],['inv','Inventorizacija'],['con','Sutartys']];if(!ui.ss||!T.some(t=>t[0]===ui.ss))ui.ss='cat';
+  const body={cat:vSageCat,imp:sageData,rep:vSageRep,am:morStartView,inv:vSageInv,con:vSageCon}[ui.ss]();
+  return '<div class="chips" style="margin-top:14px" role="tablist">'+T.map(t=>'<button class="chip" role="tab" data-act="sss" data-v="'+t[0]+'" aria-pressed="'+(ui.ss===t[0])+'">'+t[1]+'</button>').join('')+'</div>'+syncBanner()+body;
+}
+
 function morStart(){
   const by=getOp();if(by==='—'){toast('Nėra vartotojo vardo','crit');return;}
   ui.mor={loc:ui.morLoc,date:ui.morDate,by:by,found:{},extra:[],last:null};ui.mrep=null;ui.tab='sage';render();window.scrollTo(0,0);
@@ -1742,7 +1887,7 @@ function addProd(){
   if(!name){toast('Įveskite pavadinimą','crit');return;}
   const num=s=>parseFloat((s||'').replace(',','.'))||0;
   const mm=fixMM(num($('#np-min').value),num($('#np-max').value));
-  S.catalog.push({gtin:r.gtin,name:name,size:$('#np-size').value.trim(),cat:$('#np-cat').value,cost:Math.max(0,num($('#np-cost').value)),perMonth:Math.max(0,num($('#np-pm').value)),orPar:Math.max(0,Math.round(num($('#np-or').value))),min:mm.min,max:mm.max,orMin:{},pos:readPos('np-pos',$('#np-abc').value),abc:$('#np-abc').value,trk:$('#np-abc').value==='A'?'unit':'batch',pack:$('#np-abc').value==='B'?Math.max(1,Math.round(num($('#np-pack').value))||1):1,mfr:''});
+  S.catalog.push({gtin:r.gtin,name:name,size:$('#np-size').value.trim(),cat:$('#np-cat').value,cost:Math.max(0,num($('#np-cost').value)),perMonth:Math.max(0,num($('#np-pm').value)),orPar:Math.max(0,Math.round(num($('#np-or').value))),min:mm.min,max:mm.max,orMin:{},pos:readPos('np-pos',$('#np-abc').value),abc:$('#np-abc').value,trk:$('#np-abc').value==='A'?'unit':'batch',pack:$('#np-abc').value==='B'?Math.max(1,Math.round(num($('#np-pack').value))||1):1,mfr:((S.scat||[]).find(x=>x.gtin===r.gtin)||{}).mfr||'',contract:((S.scat||[]).find(x=>x.gtin===r.gtin)||{}).contract||''});
   const np=S.catalog[S.catalog.length-1];if(abcOf(np)==='C'&&ui.scan){if(!ui.scan.lot&&!ui.scan.sn)ui.scan.lot='C';if(!ui.scan.exp)ui.scan.exp='2099-12-31';ui.scan.cvirt=true;}
   save();toast('Prekė pridėta į katalogą');render();
 }
@@ -1964,6 +2109,12 @@ document.addEventListener('click',e=>{
   else if(a==='ret'){S.rets[+v]=Date.now();save();toast('Pažymėta: grąžinta tiekėjui');render();}
   else if(a==='auditstart')auditStart(v);
   else if(a==='sss'){ui.ss=v;render();}
+  else if(a==='catsample'){catSample();}
+  else if(a==='consample'){conSample();}
+  else if(a==='condel'){S.contracts=S.contracts.filter(x=>x.id!==+v);save();render();}
+  else if(a==='repl'){ui.repLoc=v;render();}
+  else if(a==='repdone'){repDone(v);}
+  else if(a==='invstart'){auditStart(ui.invLoc,ui.invPos);}
   else if(a==='sagesample'){sageSample();}
   else if(a==='morstart')morStart();
   else if(a==='morend')morEnd();
@@ -2038,6 +2189,14 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('change',async e=>{
   const id=e.target.id;
+  if(id==='cat-file'){const f=e.target.files&&e.target.files[0];if(f){const t=await f.text();catImport(t);}e.target.value='';return;}
+  if(id==='con-file'){const f=e.target.files&&e.target.files[0];if(f){const t=await f.text();conImport(t);}e.target.value='';return;}
+  if(id==='cat-q'){ui.cq=e.target.value;render();return;}
+  if(id==='cat-t'){ui.ct=e.target.value;render();return;}
+  if(id==='cat-m'){ui.cm=e.target.value;render();return;}
+  if(id==='cat-s'){ui.cs=e.target.value;render();return;}
+  if(id==='inv-loc'){ui.invLoc=e.target.value;ui.invPos='';render();return;}
+  if(id==='inv-pos'){ui.invPos=e.target.value;render();return;}
   if(id==='sage-file'){const f=e.target.files&&e.target.files[0];if(f){const t=await f.text();sageImport(parseSageCsv(t));}e.target.value='';return;}
   if(id==='mor-loc'){ui.morLoc=e.target.value;render();return;}
   if(id==='mor-date'){ui.morDate=e.target.value;render();return;}
@@ -2091,12 +2250,9 @@ const DEMO=true;
 function demoSeed(){
   let sd=20261120;const rnd=()=>{sd=(sd*1664525+1013904223)%4294967296;return sd/4294967296;};
   const now=Date.now(),X=seed();X.groups=DEFCATS.slice();
-  const P=[['Stentas pailginamas','6×40 mm','Stentai',450,6,2,'A'],['Stentas periferinis','7×60 mm','Stentai',520,4,1,'A'],
-    ['Balionas PTA','5×40 mm','Balionai',180,10,2,'A'],['Balionas aukšto slėgio','6×20 mm','Balionai',210,5,1,'A'],
-    ['Embolizacijos spiralė','3 mm','Kita',380,6,1,'A'],['Mikrokateteris','2.7F','Kateteriai',240,8,2,'A'],
-    ['Kreipiamoji viela','0.014″','Kateteriai',95,20,3,'B'],['Kreipiamoji viela','0.035″','Kateteriai',60,30,4,'B'],
-    ['Įvediklis','6F','Kateteriai',14,40,6,'B'],['Drenažo kateteris','8F','Kateteriai',55,12,2,'B'],
-    ['Švirkštas','10 ml','Kita',0.3,200,30,'C'],['Sterilus tvarstis','10×10 cm','Kita',1.2,100,20,'C']];
+  const P=[['Stentas periferinis','7×60 mm','Stentai',520,4,1,'A'],['Balionas PTA','5×40 mm','Balionai',180,10,2,'A'],
+    ['Embolizacijos spiralė','3 mm','Kita',380,6,1,'A'],['Kreipiamoji viela','0.035″','Kateteriai',60,30,4,'B'],
+    ['Įvediklis','6F','Kateteriai',14,40,6,'B']];
   P.forEach((r,i)=>{X.catalog.push({gtin:cd('0599200020'+String(i+1).padStart(3,'0')),name:r[0],size:r[1],cat:r[2],cost:r[3],perMonth:r[4],orPar:r[5],abc:r[6],trk:r[6]==='A'?'unit':'batch',pack:r[6]==='B'?10:1,pos:r[6]==='A'?{'Sandėlis':'A'+(1+Math.floor(i/6))+' lentyna, '+(i%6+1)+' dėžutė','Operacinė 1':'Spinta 1, '+(i%5+1)+' stalčius','Operacinė 2':'Spinta 2, '+(i%5+1)+' stalčius','Operacinė 3':'Spinta 3, '+(i%5+1)+' stalčius'}:{}});});
   const ORN=['Operacinė 1','Operacinė 2','Operacinė 3'],DR=['Dr. Petrauskas','Dr. Jankauskienė','Dr. Kazlauskas','Dr. Stankevičius'],BY=['Operacinės slaugytoja','Sandėlininkas'];
   const mk=(g,lot,exp,sn,q,loc,t)=>{const u={id:X.nid++,gtin:g,lot:lot,sn:sn,exp:exp,qty:q,loc:loc,status:'in',rcvTs:t||now-20*D,outTs:0,proc:'',by:'',reason:''};X.units.push(u);return u;};
@@ -2104,21 +2260,21 @@ function demoSeed(){
   const log=(type,u,o)=>{X.log.push({id:X.nid++,ts:o.ts,type:type,gtin:u.gtin,lot:u.lot,sn:u.sn,exp:u.exp,qty:o.qty||1,by:o.by||BY[0],proc:o.proc||'',dr:o.dr||'',note:o.note||'',loc:u.loc||'',to:o.to||'',act:o.act||'',cito:!!o.cito,op:o.op||0});};
   let sn=1000;
   /* dabartinės atsargos */
-  const WHN={0:4,1:3,2:9,3:5,4:2,5:7};   /* spiralė: mažai sandėlyje, kad rodytų užsakymą */
+  const WHN={0:4,1:9,2:2};   /* spiralė: mažai sandėlyje, kad rodytų užsakymą */
   X.catalog.forEach((p,i)=>{
     const lot='L'+(2600+i),exp=dstr(300+Math.floor(rnd()*500));
     if(p.abc==='A'){
-      for(let k=0;k<WHN[i];k++)mk(p.gtin,lot,i===5&&k===0?dstr(24):exp,'SN'+(sn++),1,WH,now-(10+k)*D);
-      ORN.forEach((o,oi)=>{const n=(i===2&&oi===1)?0:(i===4&&oi===2)?0:(oi===2?1:2);for(let k=0;k<n;k++)mk(p.gtin,lot,exp,'SN'+(sn++),1,o,now-3*D);});
+      for(let k=0;k<WHN[i];k++)mk(p.gtin,lot,i===1&&k===0?dstr(24):exp,'SN'+(sn++),1,WH,now-(10+k)*D);
+      ORN.forEach((o,oi)=>{const n=(i===1&&oi===1)?0:(i===2&&oi===2)?0:(oi===2?1:2);for(let k=0;k<n;k++)mk(p.gtin,lot,exp,'SN'+(sn++),1,o,now-3*D);});
     }else if(p.abc==='B'){
-      mk(p.gtin,'V'+(70+i),exp,'',[30,60,80,24][i-6],WH,now-12*D);
-      ORN.forEach((o,oi)=>mk(p.gtin,'V'+(70+i),exp,'',[3,4,6,2][i-6]+(oi===2?-1:0),o,now-3*D));
+      mk(p.gtin,'V'+(70+i),exp,'',[60,24][i-3],WH,now-12*D);
+      ORN.forEach((o,oi)=>mk(p.gtin,'V'+(70+i),exp,'',[4,2][i-3]+(oi===2?-1:0),o,now-3*D));
     }else{
       mk(p.gtin,'C','2099-12-31','',i===10?120:60,WH,now-30*D);
       ORN.forEach(o=>mk(p.gtin,'C','2099-12-31','',i===10?20:10,o,now-10*D));
     }
   });
-  const sp=X.catalog[2];mk(sp.gtin,'L2602',dstr(400),'SN'+(sn++),1,'Operacinė 2',now-0.1*D);mk(sp.gtin,'L2602',dstr(400),'SN'+(sn++),1,'Operacinė 2',now-0.1*D);
+  const sp=X.catalog[1];mk(sp.gtin,'L2602',dstr(400),'SN'+(sn++),1,'Operacinė 2',now-0.1*D);mk(sp.gtin,'L2602',dstr(400),'SN'+(sn++),1,'Operacinė 2',now-0.1*D);
   mk(X.catalog[0].gtin,'L2599',dstr(-6),'SN'+(sn++),1,WH,now-200*D);   /* pasibaigęs galiojimas */
   /* istorija per 45 dienas */
   const days=45;let pid=0;
@@ -2127,7 +2283,7 @@ function demoSeed(){
     for(let q=0;q<n;q++){
       const t=now-d*D+(8+Math.floor(rnd()*8))*36e5,loc=ORN[Math.floor(rnd()*3)],proc='P-'+(2610+pid++),dr=DR[Math.floor(rnd()*DR.length)],opid=t,cito=rnd()<0.12;
       const items=[];const picks=2+Math.floor(rnd()*3);
-      for(let k=0;k<picks;k++){const i=Math.floor(rnd()*P.length*0.75),p=X.catalog[i];if(items.indexOf(i)<0)items.push(i);}
+      for(let k=0;k<picks;k++){const i=Math.floor(rnd()*P.length),p=X.catalog[i];if(items.indexOf(i)<0)items.push(i);}
       items.forEach((i,k)=>{const p=X.catalog[i],u={gtin:p.gtin,lot:p.abc==='A'?'L'+(2590+i):p.abc==='B'?'V'+(70+i):'C',sn:p.abc==='A'?'SN'+(sn++):'',exp:p.abc==='C'?'2099-12-31':dstr(200+i*30),loc:loc};
         log('out',u,{ts:t+k*6e4,qty:p.abc==='A'?1:p.abc==='B'?1+Math.floor(rnd()*2):1+Math.floor(rnd()*4),proc:proc,dr:dr,cito:cito&&k===0,op:opid});});
     }
@@ -2140,7 +2296,7 @@ function demoSeed(){
       log('move',Object.assign({},u),{ts:t+2*36e5,qty:Math.max(1,Math.round(q*0.5)),to:ORN[k%3],by:BY[1]});});
   });
   /* keli nurašymai */
-  [[1,'Pasibaigė galiojimas','expired',20],[3,'Atidaryta, nepanaudota (sterilumas)','opened',12],[5,'Brokas (pažeista pakuotė)','defect',7],[2,'Atidaryta, nepanaudota (sterilumas)','opened',3]].forEach(r=>{
+  [[0,'Pasibaigė galiojimas','expired',20],[1,'Atidaryta, nepanaudota (sterilumas)','opened',12],[2,'Brokas (pažeista pakuotė)','defect',7],[1,'Atidaryta, nepanaudota (sterilumas)','opened',3]].forEach(r=>{
     const p=X.catalog[r[0]];log('writeoff',{gtin:p.gtin,lot:'L'+(2590+r[0]),sn:'SN'+(sn++),exp:dstr(100),loc:ORN[r[0]%3]},{ts:now-r[3]*D,qty:1,note:r[1],act:r[2],by:BY[0]});});
   X.log.sort((a,b)=>a.ts-b.ts).forEach((l,i)=>{l.id=i+1;});X.nid=Math.max(X.nid,X.log.length+X.units.length+10)+500;
   X.op='Sandėlininkas';
